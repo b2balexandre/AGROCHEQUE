@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGROCHEQUE (GOLDCAP) | Infraestrutura Bancária, Crédito Agro & Mineral, Cartões e Câmbio</title>
+    <meta name="description" content="Plataforma financeira e correspondente bancário especializado para produtores rurais e minerais no Brasil e no exterior. Crédito CPR, CCB, Plano Safra, Cartões Corporativos e Tokenização RWA.">
+    <link rel="icon" href="Emblema%20Agrocheque%20Dourado.png" type="image/png">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        agro: {
+                            950: '#022C22',
+                            900: '#064E3B',
+                            800: '#065F46',
+                            700: '#047857',
+                            600: '#059669',
+                            500: '#10B981',
+                            400: '#34D399',
+                        },
+                        gold: {
+                            900: '#78350F',
+                            700: '#B45309',
+                            600: '#D97706',
+                            500: '#D4AF37',
+                            400: '#F59E0B',
+                            300: '#FCD34D',
+                            200: '#FDE68A',
+                        },
+                        obsidian: {
+                            950: '#060911',
+                            900: '#0B1120',
+                            850: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        }
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #F59E0B 50%, #B45309 100%)',
+                        'agro-gradient': 'linear-gradient(135deg, #022C22 0%, #064E3B 50%, #047857 100%)',
+                        'hero-mesh': 'radial-gradient(at 80% 10%, rgba(212, 175, 55, 0.14) 0px, transparent 50%), radial-gradient(at 15% 40%, rgba(6, 78, 59, 0.35) 0px, transparent 55%), radial-gradient(at 50% 90%, rgba(4, 120, 87, 0.18) 0px, transparent 50%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #060911;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-agro {
+            background: linear-gradient(160deg, rgba(6, 78, 59, 0.25) 0%, rgba(11, 17, 32, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-agro:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(6, 78, 59, 0.5), 0 0 25px rgba(212, 175, 55, 0.12);
+        }
+
+        .metallic-gold-text {
+            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 45%, #F59E0B 80%, #FEF3C7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metallic-card {
+            background: linear-gradient(135deg, #064E3B 0%, #022C22 55%, #0B1120 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(253, 230, 138, 0.3);
+        }
+
+        .grid-pattern {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(30, 41, 59, 0.9);
+            height: 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FDE68A, #D4AF37);
+            border: 2px solid #022C22;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.7);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FDE68A, #D4AF37);
+            border: 2px solid #022C22;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.7);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        :focus-visible {
+            outline: 2px solid #D4AF37;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .glass-card-agro,
+            .animate-pulse {
+                transition: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+    <div class="bg-agro-950 border-b border-agro-800/60 text-xs text-slate-300 py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-agro-900 border border-agro-600/40 text-emerald-300 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    CNAE 66.19-3-02 • Res. CMN 4.935/2021
+                </span>
+                <span class="text-slate-400 hidden md:inline">|</span>
+                <span class="text-slate-300">AGROCHEQUE SOLUÇÕES FINANCEIRAS LTDA (GOLDCAP) • CNPJ: <strong class="text-white font-mono">70.399.104/0001-04</strong></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/5561992547777" class="hover:text-gold-400 transition flex items-center gap-1 font-mono">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-gold-400"></i> (61) 99254-7777
+                </a>
+                <span class="text-slate-600">|</span>
+                <a href="mailto:contato@agrocheque.com.br" class="hover:text-gold-400 transition flex items-center gap-1">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-gold-400"></i> contato@agrocheque.com.br
+                </a>
+                <span class="text-slate-600">|</span>
+                <a href="renegocie.html" class="hover:text-gold-400 transition font-semibold text-gold-300">Renegocie suas dívidas</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#topo" class="flex items-center gap-3 group shrink-0">
+                <img src="Emblema%20Agrocheque%20Dourado.png" alt="Emblema Agrocheque" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shadow-lg shadow-black/40 ring-1 ring-gold-500/50 group-hover:ring-gold-400 transition">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">AGROCHEQUE</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded bg-gold-gradient text-obsidian-950 shadow-sm">GOLDCAP</span>
+                    </div>
+                    <p class="hidden lg:block text-[11px] text-emerald-300/90 font-medium tracking-wide uppercase">Soluções Financeiras • Agro & Mineração</p>
+                </div>
+            </a>
+
+            <nav class="hidden min-[1380px]:flex items-center gap-5 text-[13px] font-medium text-slate-300" aria-label="Seções">
+                <a href="#solucoes" class="hover:text-gold-400 transition whitespace-nowrap">Soluções & Crédito</a>
+                <a href="#simulador" class="hover:text-gold-400 transition whitespace-nowrap">Simulador CPR/CCB</a>
+                <a href="#ecossistema" class="hover:text-gold-400 transition whitespace-nowrap">Ecossistema Bancário</a>
+                <a href="#kyc-arquitetura" class="hover:text-gold-400 transition whitespace-nowrap">Onboarding & Roteiro</a>
+                <a href="#governanca" class="hover:text-gold-400 transition whitespace-nowrap">Governança & Segurança</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-3">
+                <button type="button" onclick="openOnboardingModal('Conta Digital Segregada')" class="hidden xl:inline-flex px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-agro-900/60 transition">
+                    Acessar Portal
+                </button>
+                <button type="button" onclick="openOnboardingModal('Abertura de Conta Agro/Mineral')" class="px-4 xl:px-5 py-2.5 rounded-xl text-sm font-bold text-obsidian-950 bg-gold-gradient hover:brightness-110 transition shadow-lg shadow-gold-500/20 flex items-center gap-2">
+                    <span class="xl:hidden">Abrir Conta</span>
+                    <span class="hidden xl:inline">Abrir Conta PJ / Produtor</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <button type="button" id="mobileMenuBtn" class="min-[1380px]:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200" aria-expanded="false" aria-controls="mobileMenu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+                <span class="sr-only">Abrir menu</span>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden min-[1380px]:hidden bg-obsidian-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#solucoes" class="block py-2 text-slate-200 hover:text-gold-400 font-medium">Soluções & Crédito Agro/Mineral</a>
+            <a href="#simulador" class="block py-2 text-slate-200 hover:text-gold-400 font-medium">Simulador CPR, CCB & Cartão</a>
+            <a href="#ecossistema" class="block py-2 text-slate-200 hover:text-gold-400 font-medium">Parceiros Bancários (BTG, QI Tech, BB)</a>
+            <a href="#kyc-arquitetura" class="block py-2 text-slate-200 hover:text-gold-400 font-medium">KYC Especializado & Roteiro</a>
+            <a href="#governanca" class="block py-2 text-slate-200 hover:text-gold-400 font-medium">Conformidade & Segurança</a>
+            <a href="renegocie.html" class="block py-2 text-gold-300 hover:text-gold-400 font-medium">Renegocie suas dívidas</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <button type="button" onclick="openOnboardingModal('Abertura de Conta Agro/Mineral')" class="w-full py-3 rounded-xl font-bold text-obsidian-950 bg-gold-gradient text-center">
+                    Abrir Conta Digital Agro / Mineral
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="topo">
+        <section class="relative pt-14 pb-24 lg:pt-20 lg:pb-32 bg-hero-mesh grid-pattern overflow-hidden">
+            <img src="2.jpeg" alt="" class="absolute inset-0 w-full h-full object-cover object-bottom opacity-[0.14] pointer-events-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-obsidian-950/92 to-obsidian-950 pointer-events-none"></div>
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-agro-700/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-1/3 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-7">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-agro-900/80 border border-gold-500/40 text-xs sm:text-sm font-medium text-gold-300 shadow-md">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+                            <span>Plataforma Financeira & Correspondente Bancário Especializado</span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white">
+                            Infraestrutura Bancária, Crédito e Cartões para o
+                            <span class="text-emerald-400">Agronegócio</span> e
+                            <span class="metallic-gold-text">Mineração</span>.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                            A <strong class="text-white">AGROCHEQUE SOLUÇÕES FINANCEIRAS (GOLDCAP)</strong> carrega recursos financeiros — custeio de safra, capital de giro, antecipação de recebíveis, emissão digital de <strong class="text-emerald-300">CPR</strong> e <strong class="text-emerald-300">CCB</strong>, cartões corporativos de limite elevado e câmbio internacional — operando com <strong class="text-gold-300">subcontas 100% segregadas</strong> no Brasil e no exterior.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="button" onclick="openOnboardingModal('Crédito Estruturado CPR / CCB')" class="px-7 py-4 rounded-2xl font-display font-bold text-base text-obsidian-950 bg-gold-gradient hover:brightness-110 transition shadow-xl shadow-gold-500/25 flex items-center justify-center gap-2.5">
+                                <span>Solicitar Crédito Agro / Mineral</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <a href="#simulador" class="px-7 py-4 rounded-2xl font-display font-semibold text-base text-white bg-agro-900/75 hover:bg-agro-800 border border-emerald-500/40 transition flex items-center justify-center gap-2.5">
+                                <i data-lucide="calculator" class="w-5 h-5 text-gold-400"></i>
+                                <span>Simular Limites e TPV</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/90">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Regulação</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CMN 4.935/2021</p>
+                                <p class="text-[11px] text-emerald-400">CNAE 66.19-3-02</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Segregação</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">100% Individual</p>
+                                <p class="text-[11px] text-gold-400">Vedada Conta Bolsão</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Títulos & Crédito</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">CPR • CCB • RWA</p>
+                                <p class="text-[11px] text-emerald-400">Plano Safra & Privado</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Alcance Global</p>
+                                <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Brasil & Exterior</p>
+                                <p class="text-[11px] text-gold-400">Mesa Câmbio & Wise</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md">
+                            <div class="metallic-card rounded-3xl p-6 sm:p-7 relative overflow-hidden transform hover:scale-[1.02] transition duration-500">
+                                <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 400 250" fill="none" aria-hidden="true">
+                                    <circle cx="340" cy="40" r="110" stroke="#D4AF37" stroke-width="1"/>
+                                    <circle cx="340" cy="40" r="150" stroke="#34D399" stroke-width="1"/>
+                                    <circle cx="340" cy="40" r="190" stroke="#D4AF37" stroke-width="0.8"/>
+                                </svg>
+
+                                <div class="flex items-center justify-between mb-8 relative z-10">
+                                    <div class="flex items-center gap-2.5">
+                                        <img src="Emblema%20Agrocheque%20Dourado.png" alt="" class="w-9 h-9 rounded-full object-cover ring-1 ring-gold-300/60">
+                                        <div>
+                                            <span class="block font-display font-bold text-sm tracking-wider text-white">GOLDCAP CORPORATE</span>
+                                            <span class="block text-[10px] text-gold-300 uppercase tracking-widest">Agrocheque • BTG Pay / Dock</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                        LIMITE DEDICADO
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center justify-between mb-6 relative z-10">
+                                    <div class="w-12 h-9 rounded-md bg-gradient-to-br from-gold-200 via-gold-400 to-gold-700 border border-gold-200/60 flex items-center justify-center shadow-inner" aria-hidden="true">
+                                        <div class="w-8 h-5 border border-obsidian-900/40 rounded-sm grid grid-cols-2"></div>
+                                    </div>
+                                    <i data-lucide="wifi" class="w-6 h-6 text-gold-300 rotate-90"></i>
+                                </div>
+
+                                <div class="space-y-1 relative z-10">
+                                    <p class="font-mono text-lg sm:text-xl tracking-widest text-white/95">•••• •••• •••• 7039</p>
+                                    <div class="flex items-end justify-between pt-3 gap-3">
+                                        <div>
+                                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Titular Segregado (CPF/CNPJ)</p>
+                                            <p class="font-display font-semibold text-xs sm:text-sm text-gold-200">PRODUTOR RURAL & MINERAL S.A.</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-[10px] uppercase tracking-wider text-slate-400">Insumos & Safra</p>
+                                            <p class="font-mono font-bold text-sm text-emerald-300">R$ 1.500.000,00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-panel rounded-2xl p-5 mt-4 border border-emerald-500/30 shadow-2xl">
+                                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                        <span class="text-xs font-semibold text-white">Subconta Individual BaaS • Ativa</span>
+                                    </div>
+                                    <span class="font-mono text-[11px] text-gold-400">mTLS / OAuth2</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 pt-3">
+                                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-slate-800">
+                                        <p class="text-[11px] text-slate-400">Operação Estruturada</p>
+                                        <p class="font-display font-bold text-sm text-emerald-300 mt-0.5">CPR Digital + Escrow</p>
+                                    </div>
+                                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-slate-800">
+                                        <p class="text-[11px] text-slate-400">Câmbio & Exportação</p>
+                                        <p class="font-display font-bold text-sm text-gold-300 mt-0.5">BTG FX / Wise API</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes" class="py-20 lg:py-28 bg-obsidian-900 border-t border-slate-800/80 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-agro-900 text-emerald-300 border border-emerald-500/30">
+                        Portfólio Completo Agrocheque • Goldcap
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Soluções Financeiras de Ponta a Ponta para o <span class="metallic-gold-text">Campo e a Mineração</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg">
+                        Combinamos subcontas transacionais individualizadas com motores de originação de crédito bancário, repasse rural subsidiado, cartões corporativos, câmbio exterior e registro digital de garantias.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-agro-800/80 border border-emerald-400/30 flex items-center justify-center mb-6">
+                                <i data-lucide="landmark" class="w-7 h-7 text-emerald-300"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Conta Digital Segregada (BaaS)</h3>
+                            <span class="inline-block text-[11px] font-mono text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                CPF / CNPJ Individual • Vedada Conta Bolsão
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Abertura de subcontas bancárias individualizadas para cada produtor rural ou mineradora desde o dia zero, construindo histórico transacional (TPV) auditável em extrato.
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Pix instantâneo, cobrança por boleto e TED</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Split automático de taxas e recebíveis</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Conciliação diária automatizada com extrato</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Conta Digital Segregada BaaS')" class="mt-6 w-full py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-agro-950/90 hover:bg-agro-800 border border-emerald-500/30 transition flex items-center justify-center gap-2">
+                            <span>Abrir Subconta Individual</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between border-gold-500/35">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center mb-6">
+                                <i data-lucide="file-spreadsheet" class="w-7 h-7 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Crédito Estruturado: CPR & CCB</h3>
+                            <span class="inline-block text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                Custeio • Capital de Giro • Antecipação
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Originação digital de crédito para financiamento de safra, compra de insumos, máquinas e operações minerais com formalização eletrônica e contas escrow de garantia.
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Emissão digital de CPR (Cédula de Produto Rural)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Emissão de CCB (Cédula de Crédito Bancário) e Duplicatas</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Estruturação de garantias reais/fiduciárias e Contas Escrow</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Crédito Estruturado CPR / CCB')" class="mt-6 w-full py-3 rounded-xl text-sm font-bold text-obsidian-950 bg-gold-gradient hover:brightness-110 transition flex items-center justify-center gap-2">
+                            <span>Estruturar Operação de Crédito</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-agro-800/80 border border-emerald-400/30 flex items-center justify-center mb-6">
+                                <i data-lucide="credit-card" class="w-7 h-7 text-emerald-300"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Cartões Corporativos Agro & Mineral</h3>
+                            <span class="inline-block text-[11px] font-mono text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                Pré-pago Imediato & Limite Bancário BTG
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Cartões empresariais vinculados à subconta para pagamento de insumos, diesel, manutenção de frota e despesas de lavra com gestão centralizada e limite dedicado.
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Emissão imediata desde o dia zero (Asaas / Celcoin / Dock)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Cartão Corporativo BTG Pay com funding próprio do banco</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Controle por centro de custo (fazenda ou frente mineral)</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Cartões Corporativos Agro/Mineral')" class="mt-6 w-full py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-agro-950/90 hover:bg-agro-800 border border-emerald-500/30 transition flex items-center justify-center gap-2">
+                            <span>Solicitar Cartão Corporativo</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-agro-800/80 border border-emerald-400/30 flex items-center justify-center mb-6">
+                                <i data-lucide="sprout" class="w-7 h-7 text-emerald-300"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Crédito Rural & Plano Safra</h3>
+                            <span class="inline-block text-[11px] font-mono text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                Correspondente Bancário • Res. CMN 4.935/2021
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Canal oficial de originação e repasse de linhas subsidiadas do Plano Safra e crédito rural tradicional junto aos maiores bancos e cooperativas do país.
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Conexão com Banco do Brasil, Sicredi e Sicoob</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Enquadramento regulatório CNAE 66.19-3-02</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Montagem completa do dossiê técnico e ambiental</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Crédito Rural Plano Safra')" class="mt-6 w-full py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-agro-950/90 hover:bg-agro-800 border border-emerald-500/30 transition flex items-center justify-center gap-2">
+                            <span>Consultar Linhas Plano Safra</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center mb-6">
+                                <i data-lucide="globe-2" class="w-7 h-7 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Câmbio & Comércio Exterior</h3>
+                            <span class="inline-block text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                BTG Câmbio & Wise Platform API
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Liquidação internacional ágil para produtores rurais e mineradores que exportam commodities ou importam insumos, maquinário e tecnologia do exterior.
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Recebimento de compradores internacionais</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Pagamento direto a fornecedores no exterior</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Mesa dedicada de Comércio Exterior e derivativos</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Câmbio e Comércio Exterior')" class="mt-6 w-full py-3 rounded-xl text-sm font-semibold text-gold-300 bg-obsidian-950/90 hover:bg-slate-800 border border-gold-500/30 transition flex items-center justify-center gap-2">
+                            <span>Habilitar Operações Internacionais</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card-agro rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center mb-6">
+                                <i data-lucide="gem" class="w-7 h-7 text-gold-400"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Tokenização RWA & Lastro Digital</h3>
+                            <span class="inline-block text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md mb-4">
+                                ChainUp & Registradoras Autorizadas
+                            </span>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Estruturação, registro digital e rastreabilidade ponta a ponta de garantias agroindustriais e minerais vinculadas a operações de crédito privado (Inciso III do Contrato Social).
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 border-t border-slate-800 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Tokenização de ativos reais (RWA) agro e minerais</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Rastreabilidade digital de lastro e garantias</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Integração com registradoras financeiras autorizadas</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openOnboardingModal('Tokenização RWA e Garantias Digitais')" class="mt-6 w-full py-3 rounded-xl text-sm font-semibold text-gold-300 bg-obsidian-950/90 hover:bg-slate-800 border border-gold-500/30 transition flex items-center justify-center gap-2">
+                            <span>Estruturar Lastro Digital</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulador" class="py-20 lg:py-28 bg-obsidian-950 border-t border-slate-800/80 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                        Simulador de Originação & Capacidade Financeira
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Calcule seu Potencial de <span class="text-emerald-400">Crédito (CPR/CCB)</span> e <span class="metallic-gold-text">Cartão Corporativo</span>
+                    </h2>
+                    <p class="text-slate-300 text-base">
+                        Selecione seu perfil produtivo (Rural ou Mineral) e simule o limite estimado de custeio, capital de giro e cartão corporativo com base no faturamento e TPV transacionado na subconta.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-gold-500/30 shadow-2xl">
+                    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-7">
+                            <div>
+                                <p class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">1. Perfil da Operação Produtiva</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Perfil da operação">
+                                    <button type="button" id="btnPerfilAgro" onclick="setSimProfile('agro')" class="p-4 rounded-2xl border-2 border-emerald-500 bg-agro-900/60 text-left transition flex items-center gap-3.5" aria-pressed="true">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 shrink-0">
+                                            <i data-lucide="tractor" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-display font-bold text-white text-sm">Produtor Rural / Agroindústria</p>
+                                            <p class="text-xs text-emerald-300">CPR, Plano Safra, Custeio & CAR</p>
+                                        </div>
+                                    </button>
+                                    <button type="button" id="btnPerfilMineral" onclick="setSimProfile('mineral')" class="p-4 rounded-2xl border border-slate-700 bg-obsidian-900/70 text-left hover:border-gold-500/50 transition flex items-center gap-3.5" aria-pressed="false">
+                                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0">
+                                            <i data-lucide="pickaxe" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-display font-bold text-white text-sm">Produtor Mineral / Mineradora</p>
+                                            <p class="text-xs text-gold-300">CCB, Commodities, Câmbio & ANM</p>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2 gap-3">
+                                    <label for="faturamentoRange" class="text-sm font-medium text-slate-200">2. Faturamento Anual Comprovado (Safra / Produção Mineral)</label>
+                                    <span id="faturamentoVal" class="font-mono font-bold text-lg text-emerald-400 whitespace-nowrap">R$ 6.000.000</span>
+                                </div>
+                                <input type="range" id="faturamentoRange" min="1000000" max="50000000" step="500000" value="6000000" class="w-full" oninput="updateSimulator()" aria-valuemin="1000000" aria-valuemax="50000000">
+                                <div class="flex justify-between text-[11px] text-slate-500 font-mono mt-1">
+                                    <span>R$ 1 Mi</span>
+                                    <span>R$ 25 Mi</span>
+                                    <span>R$ 50 Mi</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2 gap-3">
+                                    <label for="tpvRange" class="text-sm font-medium text-slate-200">3. Movimentação Mensal na Subconta Individual (TPV)</label>
+                                    <span id="tpvVal" class="font-mono font-bold text-lg text-gold-400 whitespace-nowrap">R$ 250.000 / mês</span>
+                                </div>
+                                <input type="range" id="tpvRange" min="35000" max="3000000" step="5000" value="250000" class="w-full" oninput="updateSimulator()">
+                                <div class="flex justify-between text-[11px] text-slate-500 font-mono mt-1">
+                                    <span>R$ 35 mil/mês</span>
+                                    <span>R$ 1,5 Mi/mês</span>
+                                    <span>R$ 3 Mi/mês</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-obsidian-900/90 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Lastro / Garantia Real ou Recebíveis (CAR / Guia ANM / Escrow)</p>
+                                    <p class="text-xs text-slate-400">Aumenta a alavancagem de emissão de CPR/CCB e reduz custo financeiro.</p>
+                                </div>
+                                <button type="button" id="garantiaCheck" role="switch" aria-checked="true" onclick="toggleGarantia()" class="inline-flex items-center gap-2.5 shrink-0">
+                                    <span id="garantiaTrack" class="relative w-12 h-6 rounded-full bg-emerald-500 transition">
+                                        <span id="garantiaThumb" class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white border border-gray-300 transition translate-x-6"></span>
+                                    </span>
+                                    <span id="garantiaLabel" class="text-xs font-bold text-emerald-300">Com Lastro</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="metallic-card rounded-3xl p-6 sm:p-8 space-y-6" aria-live="polite">
+                                <div class="flex items-center justify-between border-b border-gold-500/25 pb-4 gap-3">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Proposta Pré-Qualificada</span>
+                                        <h3 id="simResultTitle" class="font-display font-bold text-lg text-white mt-0.5">Pacote Agronegócio Completo</h3>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-mono shrink-0">
+                                        Dossiê Digital
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="bg-obsidian-950/65 p-4 rounded-2xl border border-emerald-500/25">
+                                        <p class="text-xs text-slate-300">Linha Estimada de Crédito (<span id="simInstrumento">CPR / Custeio Safra</span>)</p>
+                                        <p id="simCreditoTotal" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-1">R$ 2.100.000</p>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="bg-obsidian-950/65 p-4 rounded-2xl border border-gold-500/25">
+                                            <p class="text-[11px] text-slate-300">Cartão Corporativo</p>
+                                            <p id="simCartaoLimite" class="font-display font-bold text-lg text-gold-300 mt-1">R$ 375.000</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Insumos & Operação</p>
+                                        </div>
+                                        <div class="bg-obsidian-950/65 p-4 rounded-2xl border border-slate-700/70">
+                                            <p class="text-[11px] text-slate-300">Mesa Câmbio / FX</p>
+                                            <p id="simCambioLimite" class="font-display font-bold text-lg text-white mt-1">US$ 240.000</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Exportação / Importação</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-xs text-slate-300 bg-agro-950/80 p-3.5 rounded-xl border border-agro-700/50 leading-relaxed">
+                                    <strong class="text-gold-300">Rota de Originação:</strong> Subconta BaaS individualizada (Asaas/Celcoin) + Mesa Agro/Empresas <strong class="text-white">BTG Pactual</strong>, motor <strong class="text-white">QI Tech</strong> e repasse <strong class="text-white">Plano Safra</strong>.
+                                </div>
+
+                                <p class="text-[11px] text-slate-400 leading-relaxed">
+                                    Estimativa ilustrativa: 35% do faturamento anual com lastro e 20% sem lastro. Cartão referencia 1,5× o TPV mensal. Câmbio considera 60% da linha a R$ 5,25. Sujeito a análise de crédito.
+                                </p>
+
+                                <button type="button" onclick="openOnboardingModal('Simulação Personalizada CPR/CCB')" class="w-full py-4 rounded-2xl font-display font-bold text-sm sm:text-base text-obsidian-950 bg-gold-gradient hover:brightness-110 transition shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2">
+                                    <span>Submeter Dossiê para Análise</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecossistema" class="py-20 lg:py-28 bg-obsidian-900 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-agro-900 text-emerald-300 border border-emerald-500/30">
+                        Arquitetura Multi-Banco & BaaS
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Ecossistema de Bancos e Infraestruturas <span class="metallic-gold-text">Homologadas</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg">
+                        Para atender produtores rurais e minerais que exigem CPR, CCB, garantias reais/fiduciárias e cartões corporativos de limite elevado, conectamos os líderes de cada vertical financeira.
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <article class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-gold-500">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-3">
+                                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-gold-500/20 text-gold-300 mb-2">Banco Âncora (Fase 2)</span>
+                                <h3 class="font-display font-extrabold text-xl text-white">BTG Pactual</h3>
+                                <p class="text-xs text-emerald-400 font-medium mt-0.5">Agro, Empresas & BTG Pay</p>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Vocação Principal</p>
+                                <p class="text-sm font-semibold text-slate-200">Banco de Atacado, Crédito Agro, Câmbio e BTG Pay</p>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Aderência ao Produtor Rural, Mineral e Exterior</p>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Líder para o modelo: mesa dedicada ao Agronegócio (CPR, financiamento de safra, estruturação de garantias), forte atuação em commodities/mineração, câmbio/comércio exterior e cartão corporativo com funding próprio do banco. Conta matriz e parceiro principal de crédito, cartões e revenue share após comprovação de carteira.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-emerald-500">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-3">
+                                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-500/20 text-emerald-300 mb-2">Motor de Crédito Ágil</span>
+                                <h3 class="font-display font-extrabold text-xl text-white">QI Tech</h3>
+                                <p class="text-xs text-gold-400 font-medium mt-0.5">SCD / BaaS de Crédito via API</p>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Vocação Principal</p>
+                                <p class="text-sm font-semibold text-slate-200">Infraestrutura de Crédito via API e Bancarização</p>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Aderência ao Produtor Rural, Mineral e Exterior</p>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Permite originar CCBs, duplicatas e títulos do agro digitalmente, operando como bancarizador para emissão de crédito e contas escrow de garantia sem depender de fila comercial de banco tradicional.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-emerald-400">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-3">
+                                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-500/20 text-emerald-300 mb-2">Canal de Repasse</span>
+                                <h3 class="font-display font-extrabold text-xl text-white">Banco do Brasil / Sicredi / Sicoob</h3>
+                                <p class="text-xs text-gold-400 font-medium mt-0.5">Correspondente Bancário</p>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Vocação Principal</p>
+                                <p class="text-sm font-semibold text-slate-200">Crédito Rural Tradicional & Plano Safra</p>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Aderência ao Produtor Rural, Mineral e Exterior</p>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Maiores repassadores de crédito rural subsidiado (Plano Safra) e linhas para produtores no interior do Brasil; credenciamento via rede de Correspondente Bancário (Resolução CMN 4.935/2021 e CNAE 66.19-3-02).
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-gold-400">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-3">
+                                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-gold-500/20 text-gold-300 mb-2">Infraestrutura Transacional (Fase 1)</span>
+                                <h3 class="font-display font-extrabold text-xl text-white">Asaas / Celcoin</h3>
+                                <p class="text-xs text-emerald-400 font-medium mt-0.5">BaaS de Entrada Rápida (Subcontas BRL)</p>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Vocação Principal</p>
+                                <p class="text-sm font-semibold text-slate-200">Subcontas Individuais BRL & Cartões Dia Zero</p>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Aderência ao Produtor Rural, Mineral e Exterior</p>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Permitem abrir subcontas individuais para produtores rurais (CPF/CNPJ) e mineradoras hoje mesmo, gerando histórico transacional (TPV) comprovado e emissão de cartões pré-pagos/corporativos desde o dia zero. A Fase 1 valida os primeiros 30 produtores e constrói o extrato que destrava o BTG.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-emerald-500">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-3">
+                                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-500/20 text-emerald-300 mb-2">Módulos Complementares</span>
+                                <h3 class="font-display font-extrabold text-xl text-white">Dock / Wise / ChainUp</h3>
+                                <p class="text-xs text-gold-400 font-medium mt-0.5">Cartões Enterprise, Câmbio & RWA</p>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Vocação Principal</p>
+                                <p class="text-sm font-semibold text-slate-200">Escala Global, Remessas & Tokenização</p>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Aderência ao Produtor Rural, Mineral e Exterior</p>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    <strong class="text-white">Dock:</strong> processamento de cartões em grande escala. <strong class="text-white">Wise Platform:</strong> liquidação internacional e remessas para produtores e compradores no exterior. <strong class="text-white">ChainUp:</strong> tokenização de ativos agro/minerais (RWA) e registro digital de garantias.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kyc-arquitetura" class="py-20 lg:py-28 bg-obsidian-950 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card-agro rounded-3xl p-8 sm:p-10 mb-20 border border-emerald-500/35">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500/20 text-gold-300 border border-gold-500/40">
+                                Onboarding Inteligente
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                                KYC / KYB Especializado para <span class="text-emerald-400">Agro</span> e <span class="metallic-gold-text">Mineração</span>
+                            </h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Nossa plataforma captura na esteira de entrada exatamente os documentos técnicos e ambientais exigidos pelas mesas de crédito do BTG Pactual, QI Tech e bancos rurais para acelerar a aprovação de limites.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                            <div class="bg-obsidian-900/90 p-4 rounded-2xl border border-slate-800 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-white">CAR & Matrícula Rural</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Cadastro Ambiental Rural (CAR), matrícula do imóvel rural ou contrato de arrendamento.</p>
+                                </div>
+                            </div>
+                            <div class="bg-obsidian-900/90 p-4 rounded-2xl border border-slate-800 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-white">Registro Mineral (ANM)</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Guia de utilização, portaria de lavra ou registro ativo junto à Agência Nacional de Mineração.</p>
+                                </div>
+                            </div>
+                            <div class="bg-obsidian-900/90 p-4 rounded-2xl border border-slate-800 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-white">Faturamento de Safra / Produção</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Comprovação de histórico produtivo, notas fiscais e projeção de colheita ou extração.</p>
+                                </div>
+                            </div>
+                            <div class="bg-obsidian-900/90 p-4 rounded-2xl border border-slate-800 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-white">CPF / CNPJ & Societário</h3>
+                                    <p class="text-xs text-slate-400 mt-1">Validação cadastral completa para produtor pessoa física ou empresa agro/mineral.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-agro-900 text-emerald-300 border border-emerald-500/30">
+                        Plano de Execução & Escala
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Arquitetura Desacoplada e Roteiro em <span class="metallic-gold-text">5 Fases</span>
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
+                        <span class="font-mono text-xs font-bold text-emerald-400">PASSO 01 • IMEDIATO</span>
+                        <h3 class="font-display font-bold text-base text-white mt-2 mb-3">Conta Matriz BTG & BaaS Fase 1</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Conta PJ matriz no BTG Pactual Empresas, no enquadramento de Tecnologia da Informação e Serviços Financeiros Auxiliares, com assinatura e biometria da administradora, combinada à ativação imediata das APIs Asaas/Celcoin (Sandbox e Produção) para subcontas individuais.
+                        </p>
+                    </article>
+                    <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-gold-400">
+                        <span class="font-mono text-xs font-bold text-gold-400">PASSO 02 • SEMANAS 1 A 4</span>
+                        <h3 class="font-display font-bold text-base text-white mt-2 mb-3">Banking Adapter & KYC Agro/Mineral</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Arquitetura desacoplada isolando rotas bancárias, onboarding com CAR/ANM e operação 100% em subcontas individuais (vedada conta bolsão) com Pix, boleto, split e cartão vinculado.
+                        </p>
+                    </article>
+                    <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
+                        <span class="font-mono text-xs font-bold text-emerald-400">PASSO 03 • MESES 2 A 3</span>
+                        <h3 class="font-display font-bold text-base text-white mt-2 mb-3">Piloto 30 Produtores & Meta R$ 1M/mês</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Movimentação real de insumos, vendas e cartões corporativos pelos primeiros 20 a 30 produtores rurais e minerais, consolidando cerca de R$ 1.000.000,00/mês de TPV comprovado em extrato e dossiê de demanda de crédito.
+                        </p>
+                    </article>
+                    <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-gold-400">
+                        <span class="font-mono text-xs font-bold text-gold-400">PASSO 04 • ESCALA</span>
+                        <h3 class="font-display font-bold text-base text-white mt-2 mb-3">Mesa Agro BTG, QI Tech & Plano Safra</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Habilitação Third-Party BTG (APIs de subcontas/split, Cartão Corporativo BTG Pay com limite do banco e originação CPR/giro com revenue share), motor CCB QI Tech e repasse rural via Correspondente Bancário (Resolução CMN 4.935/2021).
+                        </p>
+                    </article>
+                    <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400 md:col-span-2 lg:col-span-1">
+                        <span class="font-mono text-xs font-bold text-emerald-400">PASSO 05 • GLOBAL & RWA</span>
+                        <h3 class="font-display font-bold text-base text-white mt-2 mb-3">Câmbio Exterior & Tokenização RWA</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Conexão API com Wise Platform e Mesa de Câmbio/Comércio Exterior do BTG Pactual para exportação e importação, além de lastro e garantias digitais (ChainUp e registradoras autorizadas — Inciso III do Contrato Social).
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="governanca" class="py-20 lg:py-28 bg-obsidian-900 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                        Conformidade & Controles
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Governança, Segurança e <span class="metallic-gold-text">Segregação</span>
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <article class="glass-panel rounded-3xl p-7 sm:p-8 border border-gold-500/25">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center mb-5">
+                            <i data-lucide="ban" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Proibição estrita de conta bolsão</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Todo recurso transacionado pertence exclusivamente à subconta individual do produtor (CPF/CNPJ). A Agrocheque recebe exclusivamente sua comissão ou taxa via split automático ou tarifa de correspondente bancário.
+                        </p>
+                    </article>
+                    <article class="glass-panel rounded-3xl p-7 sm:p-8 border border-emerald-500/25">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-5">
+                            <i data-lucide="lock-keyhole" class="w-6 h-6 text-emerald-300"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Controles técnicos de nível bancário</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Chaves de idempotência (<span class="font-mono text-gold-300">idempotency-key</span>) em todas as transações financeiras, cofre de segredos dedicado para certificados <span class="font-mono text-emerald-300">mTLS / OAuth2</span> e conciliação diária automatizada entre o banco de dados interno e os extratos bancários.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-agro-950 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="Emblema%20Agrocheque%20Dourado.png" alt="" class="w-16 h-16 rounded-full object-cover ring-1 ring-gold-500/50">
+                        <div>
+                            <p class="font-display font-extrabold text-lg text-white">AGROCHEQUE</p>
+                            <p class="text-[11px] uppercase tracking-widest text-gold-300">Goldcap • Soluções Financeiras</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Plataforma tecnológica de BaaS e correspondente bancário para produtores rurais, agroindústrias e mineradoras, no Brasil e no exterior.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 space-y-2 text-sm text-slate-300">
+                    <h2 class="font-display font-bold text-white text-base mb-3">Dados institucionais</h2>
+                    <p><span class="text-slate-400">Razão social:</span> AGROCHEQUE SOLUÇÕES FINANCEIRAS LTDA</p>
+                    <p><span class="text-slate-400">Nome fantasia:</span> GOLDCAP</p>
+                    <p><span class="text-slate-400">CNPJ:</span> <span class="font-mono text-white">70.399.104/0001-04</span></p>
+                    <p><span class="text-slate-400">NIRE (JUCIS-DF):</span> <span class="font-mono text-white">53204024351</span></p>
+                    <p><span class="text-slate-400">Administradora:</span> Renata Maria da Silva</p>
+                    <p><span class="text-slate-400">Enquadramento:</span> CNAE 66.19-3-02 (Correspondentes de Instituições Financeiras) • Resolução CMN nº 4.935/2021 • Cláusula Terceira, Incisos III e V do Contrato Social</p>
+                    <p><span class="text-slate-400">Sede:</span> ST SHN Quadra 2, Bloco F, Sala 625, Parte M, Edif. Exec. Office Tower, Asa Norte, Brasília - DF, CEP 70.702-060</p>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3 text-sm">
+                    <h2 class="font-display font-bold text-white text-base mb-3">Canais oficiais</h2>
+                    <a href="https://wa.me/5561992547777" class="flex items-center gap-2 text-slate-200 hover:text-gold-300 transition">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold-400"></i> (61) 99254-7777
+                    </a>
+                    <a href="mailto:contato@agrocheque.com.br" class="flex items-center gap-2 text-slate-200 hover:text-gold-300 transition">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold-400"></i> contato@agrocheque.com.br
+                    </a>
+                    <a href="https://www.agrocheque.com.br" class="flex items-center gap-2 text-slate-200 hover:text-gold-300 transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold-400"></i> www.agrocheque.com.br
+                    </a>
+                    <button type="button" onclick="openOnboardingModal('Abertura de Conta Agro/Mineral')" class="mt-4 w-full py-3 rounded-xl font-bold text-obsidian-950 bg-gold-gradient">
+                        Falar com um especialista
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-10 p-4 rounded-2xl border border-emerald-800/60 bg-obsidian-950/50 text-xs text-slate-300 leading-relaxed">
+                A Agrocheque atua como plataforma tecnológica de BaaS e Correspondente Bancário nos termos da Resolução CMN nº 4.935/2021, operando exclusivamente com subcontas individualizadas e instituições financeiras autorizadas pelo Banco Central do Brasil. Simulações desta página são estimativas ilustrativas e não constituem oferta de crédito.
+            </div>
+            <p class="mt-6 text-[11px] text-slate-500">© 2026 AGROCHEQUE SOLUÇÕES FINANCEIRAS LTDA (GOLDCAP). Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="onboardingModal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="absolute inset-0 bg-obsidian-950/80 backdrop-blur-sm" data-close-modal></div>
+        <div class="relative z-10 min-h-full flex items-end sm:items-center justify-center p-4">
+            <div class="glass-panel w-full max-w-lg rounded-3xl border border-gold-500/35 shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+                <div class="flex items-start justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Cadastro digital</p>
+                        <h2 id="modalTitle" class="font-display font-extrabold text-2xl text-white mt-1">Abertura de relacionamento</h2>
+                    </div>
+                    <button type="button" onclick="closeOnboardingModal()" class="p-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white" aria-label="Fechar">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="onboardingForm" class="space-y-4" novalidate>
+                    <div>
+                        <label for="produtoSelecionado" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Produto de interesse</label>
+                        <input id="produtoSelecionado" name="produto" readonly class="w-full rounded-xl bg-obsidian-950/80 border border-gold-500/30 px-4 py-3 text-sm text-gold-200">
+                    </div>
+                    <div>
+                        <label for="segmento" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Segmento</label>
+                        <select id="segmento" name="segmento" required class="w-full rounded-xl bg-obsidian-950/80 border border-slate-700 px-4 py-3 text-sm text-white">
+                            <option value="">Selecione</option>
+                            <option>Produtor Rural / Agronegócio</option>
+                            <option>Produtor Mineral / Mineradora</option>
+                            <option>Agroindústria / Exportador</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="documento" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">CPF ou CNPJ</label>
+                        <input id="documento" name="documento" required inputmode="numeric" autocomplete="off" placeholder="000.000.000-00 ou 00.000.000/0001-00" class="w-full rounded-xl bg-obsidian-950/80 border border-slate-700 px-4 py-3 text-sm text-white placeholder:text-slate-500">
+                    </div>
+                    <div>
+                        <label for="nomeRazao" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nome ou razão social</label>
+                        <input id="nomeRazao" name="nome" required autocomplete="organization" class="w-full rounded-xl bg-obsidian-950/80 border border-slate-700 px-4 py-3 text-sm text-white">
+                    </div>
+                    <div>
+                        <label for="whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">WhatsApp / telefone</label>
+                        <input id="whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000" class="w-full rounded-xl bg-obsidian-950/80 border border-slate-700 px-4 py-3 text-sm text-white placeholder:text-slate-500">
+                    </div>
+                    <div>
+                        <label for="registroTecnico" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Registro técnico (CAR, matrícula rural ou guia ANM)</label>
+                        <input id="registroTecnico" name="registro" required placeholder="Número do CAR, matrícula ou guia de utilização" class="w-full rounded-xl bg-obsidian-950/80 border border-slate-700 px-4 py-3 text-sm text-white placeholder:text-slate-500">
+                    </div>
+                    <p id="formErro" class="hidden text-sm text-amber-300"></p>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl font-display font-bold text-obsidian-950 bg-gold-gradient hover:brightness-110 transition">
+                        Enviar cadastro
+                    </button>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        O envio abre uma conversa no WhatsApp oficial da Agrocheque com os dados do cadastro. Não há armazenamento neste site.
+                    </p>
+                </form>
+
+                <div id="formSucesso" class="hidden space-y-4">
+                    <div class="rounded-2xl border border-emerald-500/40 bg-agro-950/80 p-5">
+                        <p class="font-display font-bold text-lg text-white">Cadastro recebido para contato</p>
+                        <p id="sucessoResumo" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+                    </div>
+                    <a id="sucessoWhatsapp" href="https://wa.me/5561992547777" target="_blank" rel="noopener" class="w-full py-3.5 rounded-2xl font-display font-bold text-obsidian-950 bg-gold-gradient flex items-center justify-center gap-2">
+                        Continuar no WhatsApp
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button type="button" onclick="closeOnboardingModal()" class="w-full py-3 rounded-2xl text-sm font-semibold text-emerald-300 border border-emerald-500/30">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let simProfile = 'agro';
+        let comLastro = true;
+
+        const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+        function formatUsd(value) {
+            return 'US$ ' + Math.round(value).toLocaleString('pt-BR');
+        }
+
+        function setSimProfile(profile) {
+            simProfile = profile;
+            const agro = document.getElementById('btnPerfilAgro');
+            const mineral = document.getElementById('btnPerfilMineral');
+            const agroOn = profile === 'agro';
+            agro.className = agroOn
+                ? 'p-4 rounded-2xl border-2 border-emerald-500 bg-agro-900/60 text-left transition flex items-center gap-3.5'
+                : 'p-4 rounded-2xl border border-slate-700 bg-obsidian-900/70 text-left hover:border-emerald-500/40 transition flex items-center gap-3.5';
+            mineral.className = agroOn
+                ? 'p-4 rounded-2xl border border-slate-700 bg-obsidian-900/70 text-left hover:border-gold-500/50 transition flex items-center gap-3.5'
+                : 'p-4 rounded-2xl border-2 border-gold-500 bg-gold-500/10 text-left transition flex items-center gap-3.5';
+            agro.setAttribute('aria-pressed', String(agroOn));
+            mineral.setAttribute('aria-pressed', String(!agroOn));
+            updateSimulator();
+        }
+
+        function toggleGarantia() {
+            comLastro = !comLastro;
+            const btn = document.getElementById('garantiaCheck');
+            const track = document.getElementById('garantiaTrack');
+            const thumb = document.getElementById('garantiaThumb');
+            const label = document.getElementById('garantiaLabel');
+            btn.setAttribute('aria-checked', String(comLastro));
+            track.className = 'relative w-12 h-6 rounded-full transition ' + (comLastro ? 'bg-emerald-500' : 'bg-slate-700');
+            thumb.className = 'absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white border border-gray-300 transition ' + (comLastro ? 'translate-x-6' : 'translate-x-0');
+            label.textContent = comLastro ? 'Com Lastro' : 'Sem Lastro';
+            label.className = 'text-xs font-bold ' + (comLastro ? 'text-emerald-300' : 'text-slate-400');
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            const faturamento = Number(document.getElementById('faturamentoRange').value);
+            const tpv = Number(document.getElementById('tpvRange').value);
+            const alavancagem = comLastro ? 0.35 : 0.20;
+            const credito = faturamento * alavancagem;
+            const cartao = tpv * (comLastro ? 1.5 : 1);
+            const cambio = credito * (comLastro ? 0.6 : 0.4) / 5.25;
+            const agro = simProfile === 'agro';
+
+            document.getElementById('faturamentoVal').textContent = brl.format(faturamento);
+            document.getElementById('tpvVal').textContent = brl.format(tpv) + ' / mês';
+            document.getElementById('simCreditoTotal').textContent = brl.format(credito);
+            document.getElementById('simCartaoLimite').textContent = brl.format(cartao);
+            document.getElementById('simCambioLimite').textContent = formatUsd(cambio);
+            document.getElementById('simResultTitle').textContent = agro ? 'Pacote Agronegócio Completo' : 'Pacote Mineração & Commodities';
+            document.getElementById('simInstrumento').textContent = agro ? 'CPR / Custeio Safra' : 'CCB / Giro & Lavra';
+            document.getElementById('faturamentoRange').setAttribute('aria-valuenow', String(faturamento));
+            document.getElementById('faturamentoRange').setAttribute('aria-valuetext', brl.format(faturamento));
+        }
+
+        function onlyDigits(value) {
+            return (value || '').replace(/\D/g, '');
+        }
+
+        function openOnboardingModal(produto) {
+            const modal = document.getElementById('onboardingModal');
+            document.getElementById('produtoSelecionado').value = produto;
+            document.getElementById('onboardingForm').classList.remove('hidden');
+            document.getElementById('formSucesso').classList.add('hidden');
+            document.getElementById('formErro').classList.add('hidden');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('segmento').focus();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeOnboardingModal() {
+            document.getElementById('onboardingModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('onboardingModal').addEventListener('click', function (event) {
+            if (event.target.hasAttribute('data-close-modal')) closeOnboardingModal();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeOnboardingModal();
+        });
+
+        document.getElementById('onboardingForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const erro = document.getElementById('formErro');
+            const segmento = document.getElementById('segmento').value;
+            const documento = document.getElementById('documento').value.trim();
+            const nome = document.getElementById('nomeRazao').value.trim();
+            const telefone = document.getElementById('whatsapp').value.trim();
+            const registro = document.getElementById('registroTecnico').value.trim();
+            const produto = document.getElementById('produtoSelecionado').value;
+            const docDigits = onlyDigits(documento);
+            const telDigits = onlyDigits(telefone);
+
+            if (!segmento || !nome || !registro) {
+                erro.textContent = 'Preencha segmento, nome e registro técnico.';
+                erro.classList.remove('hidden');
+                return;
+            }
+            if (docDigits.length !== 11 && docDigits.length !== 14) {
+                erro.textContent = 'Informe um CPF com 11 dígitos ou um CNPJ com 14 dígitos.';
+                erro.classList.remove('hidden');
+                return;
+            }
+            if (telDigits.length < 10 || telDigits.length > 13) {
+                erro.textContent = 'Informe um telefone com DDD.';
+                erro.classList.remove('hidden');
+                return;
+            }
+
+            erro.classList.add('hidden');
+            const resumo = produto + ' • ' + segmento + ' • ' + nome;
+            document.getElementById('sucessoResumo').textContent = 'Recebemos o interesse em ' + resumo + '. Um especialista segue pelo WhatsApp informado.';
+            const texto = [
+                'Olá, Agrocheque. Quero abrir relacionamento.',
+                'Produto: ' + produto,
+                'Segmento: ' + segmento,
+                'Nome: ' + nome,
+                'CPF/CNPJ: ' + documento,
+                'WhatsApp: ' + telefone,
+                'Registro técnico: ' + registro
+            ].join('\n');
+            document.getElementById('sucessoWhatsapp').href = 'https://wa.me/5561992547777?text=' + encodeURIComponent(texto);
+            document.getElementById('onboardingForm').classList.add('hidden');
+            document.getElementById('formSucesso').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        });
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', function () {
+            const open = mobileMenu.classList.toggle('hidden') === false;
+            mobileBtn.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a, button').forEach(function (el) {
+            el.addEventListener('click', function () {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateSimulator();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
